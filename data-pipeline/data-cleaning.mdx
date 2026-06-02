@@ -1,7 +1,7 @@
 ---
 title: "Data Cleaning Pipeline for Tecnoempleo Jobs Dataset"
 sidebarTitle: "Data Cleaning"
-description: "The TinderJob cleaning pipeline normalizes text, deduplicates offers, parses salary ranges into numeric columns, flags outliers with IQR, and derives modalidad and ciudad features."
+description: "TinderJob cleaning pipeline normalizes text, deduplicates offers, parses salary ranges into numeric fields, and flags outliers with asymmetric IQR."
 ---
 
 The TinderJob cleaning pipeline transforms the raw output from the Tecnoempleo scraper into a structured, analytics-ready dataset. It reads `data/raw/tecnoempleo_jobs.csv`, applies a deterministic sequence of nine transformation steps — covering text normalization, deduplication, feature engineering, salary parsing, and outlier detection — and writes the result to `data/processed/clean_tecnoempleo_jobs.csv`. Every function is pure and idempotent: given the same raw input, the pipeline always produces identical output.
@@ -65,7 +65,7 @@ The script prints a diagnostic summary at each step, including row counts before
   <Step title="Outlier detection — outlier_salario()">
     Computes Q1, Q3, and IQR from the non-null `salario_medio` values. Marks each row with a boolean `es_outlier` column:
 
-    ```
+    ```text
     lower_bound = Q1 − 1.5 × IQR
     upper_bound = Q3 + 3.0 × IQR
     ```
@@ -89,7 +89,7 @@ The script prints a diagnostic summary at each step, including row counts before
 | `carga_datos` | `carga_datos(ruta: str)` | `pd.DataFrame` | Reads raw CSV and prints shape |
 | `limpiar_texto` | `limpiar_texto(valor)` | `str \| None` | Strips leading/trailing whitespace and collapses internal multiple spaces to a single space; returns `None` for `NaN` input |
 | `limpiar_columnas` | `limpiar_columnas(df: pd.DataFrame)` | `pd.DataFrame` | Applies `limpiar_texto` element-wise to all text columns: `titulo`, `empresa`, `ubicacion`, `salario`, `tipo_contrato`, `skills`, `busqueda` |
-| `normalizar_texto` | `normalizar_texto(df: pd.DataFrame)` | `pd.DataFrame` | Lowercases all text columns except `url` |
+| `normalizar_texto` | `normalizar_texto(df: pd.DataFrame)` | `pd.DataFrame` | Lowercases the following columns: `titulo`, `empresa`, `ubicacion`, `tipo_contrato`, `skills`, `busqueda`. Skips both `salario` (to preserve raw formatting for regex parsing) and `url` (case-sensitive) |
 | `eliminar_dupl` | `eliminar_dupl(df: pd.DataFrame)` | `pd.DataFrame` | Deduplicates on the five-column composite key; prints before/after counts |
 | `limpiar_skills` | `limpiar_skills(valor)` | `str \| None` | Splits, strips, lowercases, deduplicates, and rejoins the skills string |
 | `crear_modalidad` | `crear_modalidad(df: pd.DataFrame)` | `pd.DataFrame` | Adds `modalidad` column by parsing `ubicacion` keywords |

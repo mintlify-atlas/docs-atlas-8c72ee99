@@ -1,7 +1,7 @@
 ---
 title: "Tecnoempleo Scraper: Automated Job Listing Extraction"
 sidebarTitle: "Scraper"
-description: "The TinderJob scraper collects live tech job listings from Tecnoempleo across 24 profiles using requests and BeautifulSoup, with ethical rate-limiting and automatic pagination."
+description: "TinderJob scraper extracts tech job listings from Tecnoempleo across 24 search profiles using requests and BeautifulSoup, with rate-limiting."
 ---
 
 The TinderJob scraper is a purpose-built Python module that extracts live technology job listings from [Tecnoempleo](https://www.tecnoempleo.com), Spain's leading tech job portal. It iterates over 24 predefined search terms — spanning data science, software engineering, DevOps, cloud, and more — and consolidates everything into a single deduplicated dataset. The final output is written to `data/raw/tecnoempleo_jobs.csv` and serves as the raw input for the entire TinderJob analytics pipeline.
@@ -128,7 +128,7 @@ python src/scraper/extract_tecnoempleo.py
 
 The script will print progress for each search term and page as it runs:
 
-```
+```text
 Buscando: 'data-scientist'...
     Página 1: https://www.tecnoempleo.com/ofertas-trabajo/data-scientist
     Página 2: https://www.tecnoempleo.com/ofertas-trabajo/data-scientist?pagina=2

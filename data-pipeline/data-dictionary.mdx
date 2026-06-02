@@ -1,7 +1,7 @@
 ---
-title: "Tecnoempleo Dataset Data Dictionary and Schema"
+title: "Tecnoempleo Jobs Data Dictionary and Field Reference"
 sidebarTitle: "Data Dictionary"
-description: "Full field-by-field reference for the raw and processed Tecnoempleo jobs datasets, including types, nullability, examples, and derived columns from the cleaning pipeline."
+description: "Field-by-field reference for raw and processed Tecnoempleo job datasets — types, nullability, examples, and all derived columns from the cleaning pipeline."
 ---
 
 This page is the authoritative field-level reference for both datasets produced by the TinderJob data pipeline. The **raw dataset** (`data/raw/tecnoempleo_jobs.csv`) is the direct output of the Tecnoempleo scraper and contains eight columns exactly as extracted from the portal. The **processed dataset** (`data/processed/clean_tecnoempleo_jobs.csv`) extends the raw schema with six additional columns derived during the cleaning pipeline — work modality, clean city name, numeric salary bounds, and an outlier flag. Both datasets are documented in full below, including types, nullability, representative examples, and caveats.
@@ -23,11 +23,6 @@ These eight columns are present in `data/raw/tecnoempleo_jobs.csv` after every s
 <ParamField path="salario" type="string">
   The raw salary range text as it appears on the listing, including currency symbols and formatting. `null` when no salary is disclosed.  
   **Example:** `"30.000€ - 40.000€"`
-</ParamField>
-
-<ParamField path="modalidad" type="string">
-  _(Processed dataset only)_ Work modality derived from the `ubicacion` field by the cleaning pipeline.  
-  **Possible values:** `"En Remoto"` · `"Híbrido"` · `"Presencial"` · `"No especificado"`
 </ParamField>
 
 The full raw field reference is provided in the table below:
@@ -73,8 +68,8 @@ The cleaning pipeline appends six derived columns to the raw schema. These are p
     | Metadata | Value |
     |---|---|
     | Extraction date | 27/05/2026 |
-    | Total raw records | 369 |
-    | Records in full analysis | 1,148 |
+    | Total raw records | 1,151 |
+    | Records after cleaning | 1,147 |
     | Search profiles covered | 24 |
   </Card>
 

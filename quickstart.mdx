@@ -1,7 +1,7 @@
 ---
-title: "Get Started with TinderJob in 5 Steps"
+title: "TinderJob Setup: Install, Scrape, Clean, and Launch"
 sidebarTitle: "Quickstart"
-description: "Clone TinderJob, create a virtual environment, install dependencies, run the scraper, and launch the Streamlit dashboard. Get a working local setup in under 10 minutes."
+description: "Clone the repo, install Python dependencies, run the Tecnoempleo scraper and cleaning pipeline, then launch the Streamlit dashboard in under 10 minutes."
 ---
 
 This page walks you through a complete local setup of TinderJob from scratch. By the end you will have cloned the repository, installed all Python dependencies, executed the Tecnoempleo scraper to collect live job listings, run the cleaning pipeline to produce a normalised dataset, and launched the Streamlit dashboard — including the TinderMatch CV engine — in your browser. The full process takes under 10 minutes on a standard internet connection.
@@ -132,19 +132,18 @@ Before you begin, make sure you have the following installed:
 
     The pipeline executes the following transformations in sequence:
 
-    1. **Text normalisation** — strips leading/trailing whitespace and collapses multiple internal spaces using `re.sub(r'\s+', ' ', valor)` across all text columns.
-    2. **Lowercasing** — standardises case for `titulo`, `empresa`, `ubicacion`, `tipo_contrato`, `skills`, and `busqueda`. The `url` column is intentionally **not** lowercased, as URLs are case-sensitive.
-    3. **Deduplication** — drops duplicate rows based on the exact combination of `titulo`, `empresa`, `ubicacion`, `salario`, and `tipo_contrato`, keeping the first occurrence.
-    4. **Skills cleaning** — splits comma-separated skill strings, strips whitespace from each token, lowercases, and removes exact duplicates within a single offer's skill list.
-    5. **Modalidad extraction** — derives a new `modalidad` column (`En Remoto`, `Híbrido`, `Presencial`, `No especificado`) by parsing keywords in the `ubicacion` field.
-    6. **Ciudad extraction** — derives a clean `ciudad` column by stripping modality qualifiers (e.g. `(híbrido)`, `- España`, `100% remoto`) from the location string.
-    7. **Salary parsing** — parses raw salary strings (which may be annual ranges, monthly figures, or band expressions) into three normalised numeric columns:
+    1. **Lowercasing** — standardises case for `titulo`, `empresa`, `ubicacion`, `tipo_contrato`, `skills`, and `busqueda` via `normalizar_texto()`. The `url` column is intentionally **not** lowercased, as URLs are case-sensitive.
+    2. **Deduplication** — drops duplicate rows based on the exact combination of `titulo`, `empresa`, `ubicacion`, `salario`, and `tipo_contrato`, keeping the first occurrence.
+    3. **Skills cleaning** — splits comma-separated skill strings, strips whitespace from each token, lowercases, and removes exact duplicates within a single offer's skill list.
+    4. **Modalidad extraction** — derives a new `modalidad` column (`En Remoto`, `Híbrido`, `Presencial`, `No especificado`) by parsing keywords in the `ubicacion` field.
+    5. **Ciudad extraction** — derives a clean `ciudad` column by stripping modality qualifiers (e.g. `(híbrido)`, `- España`, `100% remoto`) from the location string.
+    6. **Salary parsing** — parses raw salary strings (which may be annual ranges, monthly figures, or band expressions) into three normalised numeric columns:
        - `salario_min` — lower bound of the salary range
        - `salario_max` — upper bound of the salary range
        - `salario_medio` — arithmetic mean of min and max
        Monthly figures (`mes`, `b/m`) are automatically annualised by multiplying by 12.
-    8. **Outlier detection via IQR** — computes Q₁ (25th percentile) and Q₃ (75th percentile) on `salario_medio`, derives the Interquartile Range (IQR = Q₃ − Q₁), and flags records as `es_outlier = True` if they fall below Q₁ − 1.5×IQR or above Q₃ + 3×IQR. Records with `salario_min < 10,000` (non-quantifiable salary strings) are removed.
-    9. **URL preservation** — the script checks whether the `url` column exists in the raw CSV and logs a warning if it is missing (which would mean the scraper needs to be re-run). When present, the column is carried through unchanged to the processed output so TinderMatch can display direct offer links.
+    7. **Outlier detection via IQR** — computes Q₁ (25th percentile) and Q₃ (75th percentile) on `salario_medio`, derives the Interquartile Range (IQR = Q₃ − Q₁), and flags records as `es_outlier = True` if they fall below Q₁ − 1.5×IQR or above Q₃ + 3×IQR. Records with `salario_min < 10,000` (non-quantifiable salary strings) are removed.
+    8. **URL preservation** — the script checks whether the `url` column exists in the raw CSV and logs a warning if it is missing (which would mean the scraper needs to be re-run). When present, the column is carried through unchanged to the processed output so TinderMatch can display direct offer links.
 
     **Expected output:**
 

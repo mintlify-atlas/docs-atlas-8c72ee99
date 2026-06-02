@@ -13,7 +13,7 @@ TinderMatch is the job recommendation engine embedded inside the TinderJob dashb
     Choose between uploading a PDF file or pasting plain text directly into the text area. The app supports both input modes via a radio button selector.
   </Step>
   <Step title="Skill extraction via extraer_skills_cv()">
-    The `extraer_skills_cv()` function scans the CV text against a dictionary of 80+ known technologies. Each skill is searched using regex **word boundary matching** (`\b<skill>\b`) on the lowercased CV text, ensuring that "R" doesn't match "React" and "Java" doesn't match "JavaScript".
+    The `extraer_skills_cv()` function scans the CV text against a dictionary of 80+ known technologies. Each skill is searched using regex **word boundary matching** — the pattern `r'\b' + re.escape(skill) + r'\b'` — applied to the lowercased CV text, ensuring that "R" doesn't match "React" and "Java" doesn't match "JavaScript".
   </Step>
   <Step title="Compatibility scoring via calcular_match()">
     For each job offer in the dataset, `calcular_match()` computes the match percentage as:
@@ -84,7 +84,7 @@ def calcular_match(skills_cv: list, skills_oferta: str) -> float:
 | 60–79% | ❤️ Gran match | Strong fit; a small gap is easy to close |
 | 40–59% | 🧡 Buen match | Solid foundation; some upskilling needed |
 | 20–39% | 💛 Match parcial | Relevant background but significant reskilling required |
-| < 20% | 🤍 Bajo match | Role is outside current skill profile |
+| \< 20% | 🤍 Bajo match | Role is outside current skill profile |
 
 The match emoji label is computed by the `get_emoji_match()` helper function and displayed below the percentage on each result card.
 
