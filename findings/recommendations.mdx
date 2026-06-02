@@ -1,0 +1,123 @@
+---
+title: "Strategic Recommendations for DataTalent Solutions S.L."
+sidebarTitle: "Recommendations"
+description: "Evidence-based strategic recommendations for DataTalent Solutions S.L. covering curriculum priorities, salary communication, data quality improvements, and bias mitigation."
+---
+
+This page consolidates the actionable recommendations derived from TinderJob's analysis of **1,148 Tecnoempleo offers** and **607 DS Salaries records**. Each recommendation is backed by specific empirical findings from the project — not assumptions or industry conventions. DataTalent Solutions S.L. should treat these as a prioritized action framework, revisiting them each time the underlying datasets are refreshed with new scraping runs.
+
+<Note>
+All findings are based on data collected in **May 2026**. Re-run the scraper periodically to keep the dataset current — the tech job market changes rapidly, and skill demand signals can shift significantly within a single quarter.
+</Note>
+
+---
+
+## Curriculum Design Priorities
+
+The Tecnoempleo demand data provides a clear, quantitative basis for curriculum prioritization. The following recommendations are ranked by empirical impact on candidate employability across the 1,148 analyzed listings.
+
+<Steps>
+  <Step title="Python + SQL as Core (Non-Negotiable)">
+    **Python** appears in **168 offers** and **SQL** in **96 offers** — together they are present across virtually every data, analytics, and engineering role in the dataset. These two skills are the non-negotiable foundation of any reskilling program targeting data or analytics careers in Spain. No track should graduate a candidate without demonstrated competency in both.
+  </Step>
+  <Step title="Add Java for Generalist Roles">
+    **Java** (159 offers) is the second most-demanded skill overall and is critical for the Programador and Arquitecto TIC profiles — which together represent 148 of 1,148 offers. Generalist tech tracks and software development programs must include Java to remain market-relevant.
+  </Step>
+  <Step title="Cloud Platform: Azure or AWS">
+    **Azure** (58 offers) and **AWS** are the two most demanded cloud skills in the dataset. Every intermediate or advanced program should include at least one cloud platform. Azure should be the default given its higher representation in the Spanish enterprise market, with AWS as the alternative for candidates targeting international or startup roles.
+  </Step>
+  <Step title="Target Top 5 Profiles with Dedicated Tracks">
+    **Data Scientist** (84), **Programador** (76), **Soporte Técnico** (76), **Arquitecto TIC** (72), and **Ciberseguridad** (72) collectively account for the majority of demand across all 24 profiles. DataTalent should design five specialized curriculum tracks aligned to these profiles, using the skills data to populate each track's module map.
+  </Step>
+  <Step title="Include Angular for Frontend Tracks">
+    **Angular** (61 offers) outranks React in the Spanish market sample — a notable divergence from global frontend trends. Frontend or full-stack tracks targeting the Spanish market should lead with Angular rather than React, while acknowledging React's dominance globally.
+  </Step>
+</Steps>
+
+---
+
+## Salary Communication Guidelines
+
+The salary data situation — 80.7% of offers withhold salary, and the global DS Salaries benchmark overrepresents the US market — requires careful communication protocols to avoid misleading candidates.
+
+<Steps>
+  <Step title="Use Median, Never Mean">
+    Always cite the **median salary (€93,444)**, never the mean (€103,314). The DS Salaries distribution is right-skewed (non-normal, Shapiro-Wilk p\<0.05), meaning the mean is inflated by Executive-level outliers. Using the mean in candidate communications would systematically overstate typical earnings.
+  </Step>
+  <Step title="Apply the Spain Disclaimer Consistently">
+    Every salary figure shared with Spanish candidates must be accompanied by a clear disclaimer: these are **global benchmarks**, primarily reflecting US compensation levels. Spain represents only 2.3% of DS Salaries records (14/607). Spanish salaries in equivalent roles are generally lower — advisors should apply a downward adjustment and reference local sources (InfoJobs, LinkedIn Salary Insights Spain) when available.
+  </Step>
+  <Step title="Frame Salary Progression by Experience Level">
+    Structure all salary conversations around the experience level ladder: **Junior (€51,980) → Mid-level (~€82,000) → Senior (€124,660)**. This framing gives candidates a roadmap and emphasizes that salary growth is driven by skill and seniority progression, not tenure alone.
+  </Step>
+  <Step title="Emphasize the Senior Threshold">
+    The most impactful single message in DataTalent's value proposition: **the Junior-to-Senior transition is where the highest ROI lies**. Seniors have a 73.2% probability of exceeding the global median salary, versus 11.4% for juniors. Career advisors should position advanced-track programs as the fastest route to crossing this threshold.
+  </Step>
+</Steps>
+
+---
+
+## Data Quality Improvements
+
+The current datasets have structural limitations that will affect the quality of insights in future iterations. The following improvements should be prioritized in the next development cycle.
+
+<Steps>
+  <Step title="Expand Scraper Search Terms">
+    The current scraper covers 24 tech profiles. Emerging roles such as **Blockchain Developer**, **Embedded Systems Engineer**, and **AR/VR Developer** are absent. Expanding the search term list will reduce selection bias and capture demand signals for roles that may grow significantly in 2026–2027.
+  </Step>
+  <Step title="Add Salary Extraction from Job Descriptions">
+    Currently, salary data is only captured when structured salary fields are populated by the employer. Adding NLP-based salary extraction from free-text job descriptions could reduce the **80.7% MNAR null rate** substantially and improve the reliability of Spanish-market salary analysis.
+  </Step>
+  <Step title="Collect a Spanish-Specific Salary Dataset">
+    The 14 Spanish records in DS Salaries are statistically insufficient for any country-level analysis. DataTalent should invest in sourcing or licensing a Spain-specific compensation dataset — candidates for this include the **InfoJobs annual salary report** and **LinkedIn Salary Insights Spain** — to replace global benchmarks with local ones.
+  </Step>
+  <Step title="Increase DS Salaries Spain Sample Size">
+    For the DS Salaries dataset specifically, 14 records represent a 2.3% share — too small to draw any Spain-specific conclusions. Any future version of TinderJob that claims Spanish salary benchmarks must either source additional Spanish records or clearly label all current figures as global-only.
+  </Step>
+</Steps>
+
+---
+
+## Candidate Placement Strategy
+
+The work modality and company-size findings create a concrete placement framework that DataTalent advisors can use immediately.
+
+**Remote and hybrid market access:** 52.7% of offers with a defined modality are hybrid or fully remote, meaning DataTalent candidates outside major urban centers can access the majority of the market without relocating. National outreach programs in secondary cities are viable and should be prioritized.
+
+**Company size guidance:**
+- **Junior candidates** should target both small (\<50 employees) and large (\>250 employees) organizations — both tiers offer competitive junior salaries, with small companies sometimes edging ahead.
+- **Senior candidates** should focus on medium or large organizations where compensation bands are highest and career advancement structures are most defined.
+
+**City-level flexibility:** data from the modality analysis suggests that some secondary cities have notably high flexible-work rates — **Alcobendas (86% flexible)** and **Almería (76%)** outperform even **Madrid (44%)** and **Barcelona (45%)** on this metric. DataTalent can use this finding to position remote-track graduates toward employers in these geographies where flexibility is already normalized.
+
+---
+
+## Bias Mitigation Before Algorithm Use
+
+The TinderJob datasets contain known biases that must be addressed before they are used in any automated hiring, matching, or recommendation algorithm. Using biased data to train models can perpetuate and amplify structural inequalities in hiring outcomes.
+
+<Warning>
+**Do not use these datasets to train automated hiring or candidate-matching models** without first addressing the following:
+
+1. **Debiasing MNAR salary nulls** — the 80.7% missing salary rate is not random. Imputation or auxiliary data (e.g., public salary surveys) must be used to fill or model missing values before training any salary prediction system.
+2. **Expanding the scraper's fixed search terms** — the current 24-profile selection introduces systematic selection bias. Roles not covered by the scraper are invisible to any model trained on this data.
+3. **Correcting for geographic overrepresentation of the US in DS Salaries** — models trained on globally unbalanced data will generate salary recommendations that are structurally miscalibrated for Spanish candidates.
+
+Failure to address these biases before algorithmic deployment can result in discriminatory outcomes — particularly affecting candidates from lower-salary geographies or emerging-profile backgrounds.
+</Warning>
+
+---
+
+## Explore the Analysis
+
+<CardGroup cols={3}>
+  <Card title="Spanish Market Findings" icon="chart-bar" href="/findings/spanish-market">
+    Demand signals from 1,148 Tecnoempleo listings: top profiles, skills, modality, and salary transparency.
+  </Card>
+  <Card title="Salary Benchmarks" icon="euro-sign" href="/findings/salary-benchmarks">
+    Global salary reference from 607 DS Salaries records, by experience level and company size.
+  </Card>
+  <Card title="Bias Report" icon="triangle-exclamation" href="/notebooks/bias-report">
+    Full analysis of data quality issues, MNAR bias, and limitations of both datasets.
+  </Card>
+</CardGroup>

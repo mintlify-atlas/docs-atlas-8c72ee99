@@ -1,0 +1,104 @@
+---
+title: "Spain's Tech Job Market: Demand, Skills, and Work Modality"
+sidebarTitle: "Spanish Market"
+description: "Key findings from 1,148 Tecnoempleo job listings: top demanded tech profiles, most-required skills, salary publication rates, and work modality distribution across Spain."
+---
+
+This page summarizes the findings from the Tecnoempleo dataset analysis covering **1,148 live tech job offers** from Spain's leading tech employment portal. Scraped and processed by the TinderJob project, these insights directly inform **DataTalent Solutions S.L.'s reskilling program priorities** — revealing which profiles companies are hiring for, which technical skills appear most frequently in postings, how often salaries are disclosed, and how the Spanish market is evolving around flexible work arrangements.
+
+---
+
+## Dataset Overview
+
+The Tecnoempleo dataset was built by scraping job listings across 24 distinct tech search profiles. Every listing was tagged with skills, making the dataset fully usable for demand-signal analysis. Salary data, however, is sparse due to employer non-disclosure practices.
+
+| Metric | Value |
+|---|---|
+| Total offers analyzed | 1,148 |
+| Tech profiles covered | 24 |
+| Offers with skills tagged | 1,148 (100%) |
+| Offers with salary published | 221 (19.3%) |
+| Data source | Tecnoempleo.com |
+| Extraction date | 27/05/2026 |
+
+---
+
+## Top Demanded Tech Profiles
+
+Across all 1,148 listings, the distribution of demand is uneven: a handful of profiles dominate the market while others are niche or emerging. The table below ranks the five most-demanded profiles by number of active offers.
+
+| Rank | Profile | Offers |
+|---|---|---|
+| 1 | Data Scientist | 84 |
+| 2 | Programador | 76 |
+| 3 | Soporte Técnico | 76 |
+| 4 | Arquitecto TIC | 72 |
+| 5 | Ciberseguridad | 72 |
+
+<Tip>
+DataTalent should prioritize the top 5 profiles — Data Scientist, Programador, Soporte Técnico, Arquitecto TIC, and Ciberseguridad — when designing reskilling program tracks. These five categories collectively represent the highest share of active hiring demand in the Spanish tech market.
+</Tip>
+
+At the other end of the spectrum, **low-demand profiles** such as Big Data (11 offers) and DBA (8 offers) represent a small fraction of total listings. While specialized, these roles may not justify dedicated program tracks without additional demand signals from other sources.
+
+---
+
+## Most Demanded Technical Skills (Top 20)
+
+Technical skills were extracted from all 1,148 tagged listings. The frequency of each skill reflects how many distinct job offers explicitly require it — making this the most direct signal available for curriculum design.
+
+<Steps>
+  <Step title="Python — 168 offers">
+    The most demanded skill in the dataset by a significant margin. Python dominates data science, automation, and backend development roles alike.
+  </Step>
+  <Step title="Java — 159 offers">
+    A close second, driven by demand in Programador and Arquitecto TIC roles. Essential for generalist and enterprise software tracks.
+  </Step>
+  <Step title="SQL — 96 offers">
+    The foundational data querying language. Appears across data, backend, and analytics roles without exception.
+  </Step>
+  <Step title="Angular — 61 offers">
+    The leading frontend framework in this dataset — notably outranking React in the Spanish market sample, contrary to some global trends.
+  </Step>
+  <Step title="Azure — 58 offers">
+    The top cloud platform by mention count, reflecting Microsoft's strong enterprise presence in Spain.
+  </Step>
+  <Step title="Skills 6–20: Broader Tech Stack">
+    The remaining top-20 skills include **AWS**, **Docker**, **React**, **JavaScript**, **Kubernetes**, **Spring**, **Git**, **Linux**, **TypeScript**, **.NET**, **Oracle**, **MongoDB**, **Power BI**, and **Scrum/Agile methodologies**. Together they fill out the cross-functional requirements of the top 5 profiles.
+  </Step>
+</Steps>
+
+<Tip>
+Any reskilling program should include **Python, Java, and SQL as a non-negotiable core**, plus at least one cloud platform (Azure or AWS). Python and Java alone appear in approximately **327 out of 1,148 skill-tagged offers — roughly 28% of all listings** — making them the highest-leverage individual skills to teach.
+</Tip>
+
+---
+
+## Work Modality Distribution
+
+The dataset captures the declared work modality for each listing. Notably, 40% of offers do not specify a modality at all — a common practice among Spanish employers who prefer to negotiate flexibility during the interview process.
+
+| Modality | Offers | Percentage |
+|---|---|---|
+| No especificado | 459 | 40.0% |
+| Híbrido | 405 | 35.3% |
+| En Remoto | 200 | 17.4% |
+| Presencial | 84 | 7.3% |
+
+**Key insight:** Among offers with a defined modality (689 total), **88% are flexible** — either hybrid or fully remote. Only 7.3% of all listings require in-person attendance, reflecting a structural shift in Spain's tech labor market post-pandemic.
+
+This has direct implications for candidate placement strategy: **candidates located outside Madrid or Barcelona can access 52.7% of the market directly** through remote or hybrid arrangements, without needing to relocate. DataTalent's outreach programs in secondary cities should emphasize this opportunity explicitly.
+
+---
+
+## Salary Transparency Gap
+
+Spain's tech job market has a significant salary transparency problem: **only 19.3% of offers publish salary information** (221 out of 1,148 listings). This is not random omission — it is consistent with **Missing Not At Random (MNAR) bias**, where companies offering lower or below-market compensation are systematically more likely to omit salary figures to avoid deterring applicants.
+
+This means the 221 published salaries skew upward and cannot be treated as representative of the full market. Using them alone would overestimate average compensation in Spain's tech sector.
+
+For that reason, **TinderJob uses the DS Salaries global dataset as the primary salary reference**. See the [Salary Benchmarks](/findings/salary-benchmarks) page for methodology and figures.
+
+<Tip>
+When designing reskilling curricula, prioritize **Python + SQL + one cloud platform** as the minimum viable skill set for 80% of listed tech roles in Spain.
+</Tip>

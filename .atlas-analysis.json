@@ -1,0 +1,88 @@
+{
+  "projectType": "ai-ml",
+  "projectName": "TinderJob",
+  "projectDescription": "An exploratory data analysis (EDA) project for DataTalent Solutions S.L. that scrapes Spanish tech job listings, analyzes labor market trends and salary distributions, and provides a Streamlit dashboard with a CV-based job matching engine.",
+  "theme": "almond",
+  "primaryColor": "#ff0a54",
+  "lightColor": "#ff477e",
+  "darkColor": "#c4003e",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Data Pipeline",
+            "pages": [
+              "data-pipeline/scraper",
+              "data-pipeline/data-cleaning",
+              "data-pipeline/data-dictionary"
+            ]
+          },
+          {
+            "group": "Analysis Notebooks",
+            "pages": [
+              "notebooks/exploratory-analysis",
+              "notebooks/correlations-and-probability",
+              "notebooks/bias-report"
+            ]
+          },
+          {
+            "group": "Streamlit Dashboard",
+            "pages": [
+              "dashboard/overview",
+              "dashboard/market-analysis",
+              "dashboard/salary-analysis",
+              "dashboard/conditional-probability",
+              "dashboard/bias-insights",
+              "dashboard/tindermatch"
+            ]
+          },
+          {
+            "group": "Key Findings",
+            "pages": [
+              "findings/spanish-market",
+              "findings/salary-benchmarks",
+              "findings/recommendations"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Automated web scraper for Tecnoempleo covering 24 tech job profiles",
+    "Data cleaning pipeline with salary normalization and IQR-based outlier detection",
+    "Exploratory data analysis across 3 sequential Jupyter notebooks",
+    "Interactive Streamlit dashboard with 5 analytical tabs",
+    "TinderMatch engine: CV upload (PDF or text) with 80+ skill recognition and job compatibility scoring",
+    "Conditional probability analysis: P(high salary | level), P(remote | company size), P(flexible | city)",
+    "Bias and ethics report: MNAR salary analysis, selection bias, and geographic underrepresentation",
+    "DS Salaries global dataset integration for salary benchmarking"
+  ],
+  "publicApiSurface": [
+    "scrape_busqueda(termino, max_paginas) -> list",
+    "extraer_oferta(card, termino, session) -> dict",
+    "extraer_datos_detalle(url, session) -> dict",
+    "carga_datos(ruta) -> pd.DataFrame",
+    "limpiar_columnas(df) -> pd.DataFrame",
+    "normalizar_texto(df) -> pd.DataFrame",
+    "eliminar_dupl(df) -> pd.DataFrame",
+    "crear_modalidad(df) -> pd.DataFrame",
+    "crear_ciudad(df) -> pd.DataFrame",
+    "limpiar_salarios(df) -> pd.DataFrame",
+    "outlier_salario(df) -> pd.DataFrame",
+    "guardar_datos_limpios(df, ruta) -> None",
+    "extraer_skills_cv(texto_cv) -> list",
+    "calcular_match(skills_cv, skills_oferta) -> float",
+    "load_data() -> pd.DataFrame",
+    "load_salaries() -> pd.DataFrame"
+  ]
+}
